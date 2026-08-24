@@ -1,0 +1,4 @@
+variable,label,n_without_reported_diagnosis,n_with_reported_diagnosis,mean_without_reported_diagnosis,mean_with_reported_diagnosis,test,statistic,p_value,significant
+bmi,Indice de masse corporelle,324821,54499,27.855161181081268,31.58723040789739,Test t de Welch,-114.10766297050908,0.0,True
+mental_health_days,Jours de mauvaise santé mentale,352281,58376,4.215382038770186,4.917260518021105,Test t de Welch,-17.334278122960608,3.520196069372353e-67,True
+physical_health_days,Jours de mauvaise santé physique,350602,57527,3.8585775323586287,7.915344099292506,Test t de Welch,-82.79337306182593,0.0,True

@@ -1,0 +1,625 @@
+services:
+
+  # ============================================================
+  # SPARK
+  # ============================================================
+
+  spark-master:
+    image: diabetes-ds-runtime:latest
+    volumes:
+      - ./:/workspace
+    networks:
+      - diabetes-network
+    working_dir: /workspace
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.master.Master
+      - --host
+      - spark-master
+      - --port
+      - "7077"
+      - --webui-port
+      - "8080"
+    ports:
+      - "7077:7077"
+      - "8080:8080"
+
+
+  spark-worker-1:
+    image: diabetes-ds-runtime:latest
+    volumes:
+      - ./:/workspace
+    networks:
+      - diabetes-network
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.worker.Worker
+      - spark://spark-master:7077
+      - --cores
+      - "2"
+      - --memory
+      - 4g
+      - --webui-port
+      - "8081"
+    depends_on:
+      - spark-master
+    ports:
+      - "8081:8081"
+
+
+  spark-worker-2:
+    image: diabetes-ds-runtime:latest
+    volumes:
+      - ./:/workspace
+    networks:
+      - diabetes-network
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.worker.Worker
+      - spark://spark-master:7077
+      - --cores
+      - "2"
+      - --memory
+      - 4g
+      - --webui-port
+      - "8082"
+    depends_on:
+      - spark-master
+    ports:
+      - "8082:8082"
+
+
+  # ============================================================
+  # MINIO
+  # ============================================================
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio-data:/data
+    networks:
+      - diabetes-network
+
+
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      - minio
+    environment:
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY}
+    entrypoint: >-
+      /bin/sh -c "
+      until mc alias set local http://minio:9000 $${MINIO_ACCESS_KEY} $${MINIO_SECRET_KEY}; do sleep 2; done;
+      mc mb --ignore-existing local/raw;
+      mc mb --ignore-existing local/interim;
+      mc mb --ignore-existing local/processed;
+      mc ls local;
+      "
+    networks:
+      - diabetes-network
+
+
+  # ============================================================
+  # POSTGRESQL
+  # ============================================================
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./Bloc1/data/postgres_init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    networks:
+      - diabetes-network
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+
+  # ============================================================
+  # JUPYTER
+  #
+  # Seul service qui construit l'image commune.
+  # ============================================================
+
+  jupyter:
+    image: diabetes-ds-runtime:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PYTHON_VERSION: ${PYTHON_VERSION:-3.11}
+        JAVA_MAJOR_VERSION: ${JAVA_MAJOR_VERSION:-11}
+        SPARK_VERSION: ${SPARK_VERSION:-3.5.7}
+
+    env_file:
+      - .env
+
+    volumes:
+      - ./:/workspace
+
+    networks:
+      - diabetes-network
+
+    working_dir: /workspace
+
+    environment:
+      SPARK_DRIVER_HOST: jupyter
+      SPARK_DRIVER_PORT: "0"
+      SPARK_BLOCK_MANAGER_PORT: "0"
+
+    command: >-
+      bash -lc "jupyter notebook
+      --ip=0.0.0.0
+      --port=8888
+      --no-browser
+      --allow-root
+      --NotebookApp.notebook_dir=/workspace
+      --NotebookApp.token=$${JUPYTER_TOKEN}"
+
+    depends_on:
+      spark-master:
+        condition: service_started
+      spark-worker-1:
+        condition: service_started
+      spark-worker-2:
+        condition: service_started
+      minio:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+
+    ports:
+      - "8888:8888"
+      - "4040-4050:4040-4050"
+
+
+  # ============================================================
+  # MLFLOW
+  # ============================================================
+
+  mlflow:
+    image: diabetes-ds-runtime:latest
+    env_file:
+      - .env
+    volumes:
+      - ./:/workspace
+      - mlflow-data:/mlflow
+    networks:
+      - diabetes-network
+    working_dir: /workspace/Bloc5
+
+    command:
+      - mlflow
+      - server
+      - --backend-store-uri
+      - sqlite:////mlflow/mlflow.db
+      - --default-artifact-root
+      - /mlflow/artifacts
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+
+    ports:
+      - "5000:5000"
+
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://localhost:5000')
+      interval: 5s
+      timeout: 4s
+      retries: 30
+      start_period: 10s
+
+
+  # ============================================================
+  # FASTAPI
+  # ============================================================
+
+  api:
+    image: diabetes-ds-runtime:latest
+    env_file:
+      - .env
+    volumes:
+      - ./:/workspace
+    networks:
+      - diabetes-network
+    working_dir: /workspace/Bloc5
+
+    environment:
+      ACTIVE_BLOC: "5"
+      PYTHONPATH: /workspace/Bloc5:/workspace
+
+    command:
+      - uvicorn
+      - src.api:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+
+    ports:
+      - "8000:8000"
+
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://localhost:8000/health')
+      interval: 5s
+      timeout: 4s
+      retries: 30
+      start_period: 15s
+
+
+  # ============================================================
+  # STREAMLIT
+  # ============================================================
+
+  app:
+    image: diabetes-ds-runtime:latest
+    env_file:
+      - .env
+    volumes:
+      - ./:/workspace
+    networks:
+      - diabetes-network
+    working_dir: /workspace/Bloc5
+
+    environment:
+      ACTIVE_BLOC: "5"
+      PYTHONPATH: /workspace/Bloc5:/workspace
+
+    command:
+      - streamlit
+      - run
+      - src/app.py
+      - --server.port=8501
+      - --server.address=0.0.0.0
+
+    ports:
+      - "8501:8501"
+
+    depends_on:
+      api:
+        condition: service_healthy
+
+
+  # ============================================================
+  # BLOC 1
+  # ============================================================
+
+  bloc1-pipeline:
+    image: diabetes-ds-runtime:latest
+    env_file:
+      - .env
+    volumes:
+      - ./:/workspace
+    networks:
+      - diabetes-network
+    working_dir: /workspace/Bloc1
+
+    environment:
+      PYTHONPATH: /workspace/Bloc1:/workspace
+      SPARK_DRIVER_HOST: bloc1-pipeline
+      SPARK_DRIVER_PORT: "7001"
+      SPARK_BLOCK_MANAGER_PORT: "7002"
+
+    command:
+      - /opt/spark/bin/spark-submit
+      - --master
+      - spark://spark-master:7077
+      - --deploy-mode
+      - client
+      - --driver-memory
+      - 4g
+      - --conf
+      - spark.driver.host=bloc1-pipeline
+      - --conf
+      - spark.driver.bindAddress=0.0.0.0
+      - --conf
+      - spark.driver.port=7001
+      - --conf
+      - spark.blockManager.port=7002
+      - /workspace/Bloc1/src/main.py
+
+    depends_on:
+      spark-master:
+        condition: service_started
+      spark-worker-1:
+        condition: service_started
+      spark-worker-2:
+        condition: service_started
+      minio:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+
+    profiles:
+      - bloc1
+
+
+  # ============================================================
+  # BLOC 2
+  # ============================================================
+
+  bloc2-analysis:
+    image: diabetes-ds-runtime:latest
+    env_file:
+      - .env
+    volumes:
+      - ./:/workspace
+    networks:
+      - diabetes-network
+    working_dir: /workspace/Bloc2
+
+    environment:
+      ACTIVE_BLOC: "2"
+      PYTHONPATH: /workspace/Bloc2:/workspace
+      SPARK_DRIVER_HOST: bloc2-analysis
+      SPARK_DRIVER_PORT: "7201"
+      SPARK_BLOCK_MANAGER_PORT: "7202"
+
+    command:
+      - /opt/spark/bin/spark-submit
+      - --master
+      - spark://spark-master:7077
+      - --deploy-mode
+      - client
+      - --driver-memory
+      - 4g
+      - --conf
+      - spark.driver.host=bloc2-analysis
+      - --conf
+      - spark.driver.bindAddress=0.0.0.0
+      - --conf
+      - spark.driver.port=7201
+      - --conf
+      - spark.blockManager.port=7202
+      - /workspace/Bloc2/src/main.py
+
+    depends_on:
+      - spark-master
+      - spark-worker-1
+      - spark-worker-2
+      - minio
+
+    profiles:
+      - bloc2
+
+
+  # ============================================================
+  # BLOC 3
+  # ============================================================
+
+  bloc3-training:
+    image: diabetes-ds-runtime:latest
+    env_file:
+      - .env
+    volumes:
+      - ./:/workspace
+    networks:
+      - diabetes-network
+    working_dir: /workspace/Bloc3
+
+    environment:
+      ACTIVE_BLOC: "3"
+      PYTHONPATH: /workspace/Bloc3:/workspace
+
+    command:
+      - python3
+      - -m
+      - src.main
+
+    depends_on:
+      - minio
+
+    profiles:
+      - bloc3
+
+
+  # ============================================================
+  # BLOC 4
+  # ============================================================
+
+  bloc4-training:
+    image: diabetes-ds-runtime:latest
+    env_file:
+      - .env
+    volumes:
+      - ./:/workspace
+    networks:
+      - diabetes-network
+    working_dir: /workspace/Bloc4
+
+    environment:
+      ACTIVE_BLOC: "4"
+      PYTHONPATH: /workspace/Bloc4:/workspace
+
+    command:
+      - python3
+      - -m
+      - src.main
+
+    depends_on:
+      - minio
+
+    profiles:
+      - bloc4
+
+
+  bloc4-pretrained:
+    image: diabetes-ds-runtime:latest
+    env_file:
+      - .env
+    volumes:
+      - ./:/workspace
+    networks:
+      - diabetes-network
+    working_dir: /workspace/Bloc4
+
+    environment:
+      ACTIVE_BLOC: "4"
+      PYTHONPATH: /workspace/Bloc4:/workspace
+
+    command:
+      - python3
+      - -m
+      - src.pretrained
+
+    depends_on:
+      - minio
+
+    profiles:
+      - bloc4-pretrained
+
+
+  bloc4-gan:
+    image: diabetes-ds-runtime:latest
+    env_file:
+      - .env
+    volumes:
+      - ./:/workspace
+    networks:
+      - diabetes-network
+    working_dir: /workspace/Bloc4
+
+    environment:
+      ACTIVE_BLOC: "4"
+      PYTHONPATH: /workspace/Bloc4:/workspace
+
+    command:
+      - python3
+      - -m
+      - src.seqgan
+
+    depends_on:
+      - minio
+
+    profiles:
+      - bloc4-gan
+
+
+  bloc4-augmentation:
+    image: diabetes-ds-runtime:latest
+    env_file:
+      - .env
+    volumes:
+      - ./:/workspace
+    networks:
+      - diabetes-network
+    working_dir: /workspace/Bloc4
+
+    environment:
+      ACTIVE_BLOC: "4"
+      PYTHONPATH: /workspace/Bloc4:/workspace
+
+    command:
+      - python3
+      - -m
+      - src.bert_augmentation
+
+    depends_on:
+      - minio
+
+    profiles:
+      - bloc4-augmentation
+
+
+  # ============================================================
+  # ENREGISTREMENT DES MODELES
+  # ============================================================
+
+  register-models:
+    image: diabetes-ds-runtime:latest
+    env_file:
+      - .env
+    volumes:
+      - ./:/workspace
+    networks:
+      - diabetes-network
+    working_dir: /workspace/Bloc5
+
+    environment:
+      ACTIVE_BLOC: "5"
+      PYTHONPATH: /workspace/Bloc5:/workspace
+
+    command:
+      - python3
+      - -m
+      - src.register_models
+
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
+    profiles:
+      - register
+
+
+  # ============================================================
+  # TESTS
+  # ============================================================
+
+  tests:
+    image: diabetes-ds-runtime:latest
+    env_file:
+      - .env
+    volumes:
+      - ./:/workspace
+    networks:
+      - diabetes-network
+    working_dir: /workspace/Bloc5
+
+    environment:
+      ACTIVE_BLOC: "5"
+      PYTHONPATH: /workspace/Bloc5:/workspace
+
+    command:
+      - pytest
+      - -q
+      - src/tests
+
+    profiles:
+      - tests
+
+
+# ==============================================================
+# RESEAU
+# ==============================================================
+
+networks:
+  diabetes-network:
+    driver: bridge
+
+
+# ==============================================================
+# VOLUMES PERSISTANTS
+# ==============================================================
+
+volumes:
+  minio-data:
+  postgres-data:
+  mlflow-data:

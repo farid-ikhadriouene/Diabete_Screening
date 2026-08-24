@@ -1,0 +1,4 @@
+variable,label,count,missing,mean,weighted_mean,median,std,min,max
+bmi,Indice de masse corporelle,379320,38958,28.391368185173476,28.330841458704256,27.37,6.44341980938884,12.02,79.75
+mental_health_days,Jours de mauvaise santé mentale,410657,7621,4.3151559574048415,4.850417264699107,0.0,8.276701463348248,0.0,30.0
+physical_health_days,Jours de mauvaise santé physique,408129,10149,4.430390881314486,4.1659978176362005,0.0,8.780056953917752,0.0,30.0

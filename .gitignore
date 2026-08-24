@@ -1,0 +1,38 @@
+# Secrets locaux
+.env
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Archives et données sources volumineuses
+*.xpt
+*.XPT
+*.zip
+
+# Répertoires de travail et sources locales
+**/data/work/*
+!**/data/work/.gitkeep
+**/data/input/*
+!**/data/input/.gitkeep
+!**/data/input/README.md
+
+# Modèle pré-entraîné trop volumineux pour un dépôt Git standard
+Bloc4/data/outputs/models/distilbert_finetuned/
+
+# Fichiers temporaires
+*.tmp
+*.bak
+
+# Runtime logs and mutable application state
+**/data/logs/*.log
+**/data/outputs/logs/*.log
+Bloc5/data/outputs/reviews_drugs.csv
+Bloc5/deployment/huggingface_space/data/reviews_drugs.csv

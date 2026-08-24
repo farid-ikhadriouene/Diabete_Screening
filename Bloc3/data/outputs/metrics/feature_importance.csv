@@ -1,0 +1,15 @@
+feature,label,importance_mean
+high_blood_pressure,Hypertension déclarée,0.3156305406626352
+age_group,Tranche d'âge,0.17989822321876003
+general_health,État de santé général,0.17806997959945634
+high_cholesterol,Cholestérol élevé déclaré,0.1010693741141935
+bmi,Indice de masse corporelle,0.09044671290885342
+physical_inactivity,Inactivité physique,0.039320637568888706
+physical_health_days,Jours de mauvaise santé physique,0.023999591828253456
+income,Tranche de revenu,0.0185306856824486
+heavy_drinking,Consommation excessive d'alcool,0.014173863997307124
+education,Niveau d'éducation,0.01197863921539082
+mental_health_days,Jours de mauvaise santé mentale,0.009928962090314639
+sex,Sexe,0.008904862793517878
+current_smoker,Tabagisme actuel,0.004680248361833813
+medical_cost_barrier,Renoncement aux soins pour coût,0.003367677958146605

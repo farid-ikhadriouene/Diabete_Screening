@@ -1,0 +1,9 @@
+{
+  "model": "tfidf_dense_bert_augmented",
+  "threshold": 0.5,
+  "accuracy": 0.8424962852897474,
+  "precision": 0.8951781970649895,
+  "recall": 0.8840579710144928,
+  "f1": 0.8895833333333333,
+  "roc_auc": 0.8960662525879917
+}

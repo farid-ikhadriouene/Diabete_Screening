@@ -1,0 +1,15 @@
+{
+  "rules": [
+    "suppression des valeurs manquantes indispensables",
+    "conversion de rating et usefulCount en types numériques",
+    "conversion de date en date valide",
+    "rating <= 4 : sentiment négatif",
+    "rating >= 7 : sentiment positif",
+    "ratings intermédiaires exclus car ambigus",
+    "nettoyage du texte avant tokenisation",
+    "reviews nettoyées de moins de 10 caractères exclues",
+    "déduplication sur review_clean",
+    "retrait du train des reviews présentes dans le test officiel",
+    "séparation du train officiel en train et validation stratifiés"
+  ]
+}

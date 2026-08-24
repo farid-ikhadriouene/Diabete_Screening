@@ -1,0 +1,14 @@
+.git
+.gitignore
+**/__pycache__
+**/*.pyc
+**/.ipynb_checkpoints
+**/.pytest_cache
+**/.mypy_cache
+**/.DS_Store
+# Les données sont montées par volume au runtime ; elles ne sont pas copiées dans l'image.
+Bloc1/data
+Bloc2/data
+Bloc3/data
+Bloc4/data
+Bloc5/data

@@ -1,0 +1,14 @@
+# Inventaire des dépendances du bloc. Le runtime final utilise /requirements.txt.
+beautifulsoup4==4.12.3
+jupyter-server==1.24.0
+lxml==5.3.0
+minio==7.2.12
+notebook==6.5.7
+pandas==2.2.3
+psycopg[binary]==3.2.3
+pyarrow==17.0.0
+pyspark==3.5.7
+python-dotenv==1.0.1
+requests==2.32.3
+traitlets==5.9.0
+urllib3==2.2.3

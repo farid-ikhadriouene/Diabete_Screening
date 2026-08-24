@@ -1,0 +1,2 @@
+model,tuning_seconds,best_cv_recall,best_params,accuracy,precision,recall,f1,roc_auc,false_negative_rate,tn,fp,fn,tp
+random_forest_optimized,43.83276921600009,0.7610460053742955,"{'classifier__max_depth': 10, 'classifier__min_samples_leaf': 5, 'classifier__n_estimators': 150}",0.7180955340919958,0.30913625623523233,0.7882185591163919,0.44409872003394385,0.821204465452862,0.21178144088360806,50653,21052,2531,9420

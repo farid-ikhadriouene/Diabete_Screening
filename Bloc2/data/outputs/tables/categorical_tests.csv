@@ -1,0 +1,12 @@
+variable,label,n,categories,test,statistic,degrees_of_freedom,p_value,significant
+general_health,État de santé général,417122,5,Chi-deux d'indépendance,30283.403132436728,4,0.0,True
+age_group,Tranche d'âge,410878,13,Chi-deux d'indépendance,21250.758524219767,12,0.0,True
+education,Niveau d'éducation,416132,6,Chi-deux d'indépendance,3893.3411466441,5,0.0,True
+income,Tranche de revenu,334968,11,Chi-deux d'indépendance,6958.05109666715,10,0.0,True
+sex,Sexe,418278,2,Chi-deux d'indépendance,99.62709467035559,1,1.8397030326979792e-23,True
+medical_cost_barrier,Renoncement aux soins pour coût,416879,2,Chi-deux d'indépendance,2.847378487591152,1,0.09152306312499447,False
+current_smoker,Tabagisme actuel,396037,2,Chi-deux d'indépendance,0.5418135860823139,1,0.46168208796501,False
+physical_inactivity,Inactivité physique,417119,2,Chi-deux d'indépendance,9096.207891669213,1,0.0,True
+high_blood_pressure,Hypertension déclarée,416632,2,Chi-deux d'indépendance,31443.916664362197,1,0.0,True
+high_cholesterol,Cholestérol élevé déclaré,364881,2,Chi-deux d'indépendance,14215.573719974387,1,0.0,True
+heavy_drinking,Consommation excessive d'alcool,386592,2,Chi-deux d'indépendance,1353.4069025551028,1,2.801114063517071e-296,True

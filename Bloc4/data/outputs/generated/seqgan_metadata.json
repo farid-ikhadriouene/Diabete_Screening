@@ -1,0 +1,115 @@
+{
+  "experiment": "SeqGAN-inspired adversarial generation for short drug-review fragments",
+  "purpose": "Adversarial text-generation experiment; not used by the application",
+  "training_reviews": 900,
+  "training_sentences": 891,
+  "sentence_preprocessing": {
+    "source": "raw train reviews only",
+    "contractions_expanded": true,
+    "sentence_and_clause_split": true,
+    "focused_medication_diabetes_filter": true,
+    "filter_stats": {
+      "candidate_sentences": 3447,
+      "focused_sentences": 891,
+      "retention_rate": 0.2584856396866841
+    },
+    "min_content_tokens": 5,
+    "max_content_tokens": 10,
+    "single_character_tokens": [
+      "a",
+      "i"
+    ],
+    "immediate_token_repetition_blocked_during_sampling": true,
+    "arbitrary_truncation_of_long_sentences": false
+  },
+  "vocabulary_size": 979,
+  "max_sequence_length": 12,
+  "temperature": 0.75,
+  "architecture": {
+    "generator": "Embedding -> LSTM -> Dense vocabulary logits",
+    "discriminator": "Embedding -> LSTM -> Dropout -> sigmoid"
+  },
+  "training": {
+    "generator_pretrain_epochs": 30,
+    "discriminator_pretrain_epochs": 3,
+    "adversarial_epochs": 6,
+    "generator_mle_losses": [
+      5.473180294036865,
+      5.158185958862305,
+      4.5429511070251465,
+      4.41525936126709,
+      4.350452423095703,
+      4.293068885803223,
+      4.232387065887451,
+      4.158001899719238,
+      4.074660778045654,
+      3.9969120025634766,
+      3.938196897506714,
+      3.8971033096313477,
+      3.8657939434051514,
+      3.836212158203125,
+      3.808316469192505,
+      3.782203197479248,
+      3.7574644088745117,
+      3.7318034172058105,
+      3.7075982093811035,
+      3.683539390563965,
+      3.6588361263275146,
+      3.634749412536621,
+      3.6079461574554443,
+      3.5824835300445557,
+      3.5571839809417725,
+      3.5312089920043945,
+      3.5055909156799316,
+      3.4789226055145264,
+      3.4520084857940674,
+      3.424687385559082
+    ],
+    "discriminator_pretrain_losses": [
+      0.6905917525291443,
+      0.6836840510368347,
+      0.642540454864502
+    ],
+    "adversarial_generator_losses": [
+      -0.15140951531273977,
+      -0.07661731827205845,
+      -0.1049775103373187,
+      -0.15981520605938776,
+      -0.214931743485587,
+      -0.278332066323076
+    ],
+    "adversarial_discriminator_losses": [
+      1.3457040786743164,
+      1.4723224299294608,
+      1.431300801890237,
+      1.3901132600648063,
+      1.3565258383750916,
+      1.3249929632459367
+    ],
+    "mean_discriminator_rewards": [
+      0.4266461879014969,
+      0.4752673826047352,
+      0.4750906229019165,
+      0.46472919838769094,
+      0.4540368914604187,
+      0.4424527606793812
+    ]
+  },
+  "seqgan_simplification": "Policy gradient uses the discriminator reward on the complete generated sequence. Full Monte-Carlo rollouts for every intermediate token from the original SeqGAN paper are intentionally omitted to keep the implementation understandable and computationally reasonable.",
+  "quality": {
+    "samples": 20,
+    "non_empty_rate": 1.0,
+    "unique_count": 20,
+    "uniqueness_rate": 1.0,
+    "average_token_count": 10.85,
+    "average_within_text_token_diversity": 0.9363636363636363,
+    "global_lexical_diversity": 0.543778801843318,
+    "average_longest_word_run_ratio": 0.09237373737373734,
+    "average_real_bigram_overlap": 0.12611111111111112,
+    "readable_proxy_rate": 1.0,
+    "human_inspection_required": true,
+    "mode_collapse_warning": false,
+    "mean_discriminator_realism_score": 0.44582605361938477
+  },
+  "decision_rule": "Generated reviews are never injected automatically into the sentiment train set. Human inspection remains mandatory; the BERT augmentation experiment is used separately when synthetic text quality is needed for model improvement."
+}

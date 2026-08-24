@@ -1,0 +1,13 @@
+# Inventaire des dépendances du bloc. Le runtime final utilise /requirements.txt.
+jupyter-server==1.24.0
+matplotlib==3.9.3
+minio==7.2.12
+notebook==6.5.7
+numpy==1.26.4
+pandas==2.2.3
+plotly==5.24.1
+pyarrow==17.0.0
+pyspark==3.5.7
+python-dotenv==1.0.1
+scipy==1.14.1
+traitlets==5.9.0

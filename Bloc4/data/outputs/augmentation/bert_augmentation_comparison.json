@@ -1,0 +1,49 @@
+{
+  "experiment": "BERT masked-language-model text augmentation",
+  "model": "distilbert-base-uncased",
+  "does_not_replace_gan_c4_4": true,
+  "quality": {
+    "requested_reviews": 300,
+    "generated_reviews": 292,
+    "success_rate": 0.9733333333333334,
+    "unique_reviews": 292,
+    "uniqueness_rate": 1.0,
+    "changed_rate": 1.0,
+    "class_counts": {
+      "0": 145,
+      "1": 147
+    },
+    "classifier_consistency": {
+      "available": true,
+      "prediction_consistency_rate": 0.9931506849315068,
+      "augmented_target_agreement_rate": 0.9931506849315068,
+      "mean_absolute_probability_shift": 0.015191839076578617
+    }
+  },
+  "baseline_test_metrics": {
+    "model": "tfidf_dense",
+    "threshold": 0.5,
+    "accuracy": 0.8320950965824666,
+    "precision": 0.8790983606557377,
+    "recall": 0.8881987577639752,
+    "f1": 0.8836251287332647,
+    "roc_auc": 0.8912825542116158
+  },
+  "augmented_test_metrics": {
+    "model": "tfidf_dense_bert_augmented",
+    "threshold": 0.5,
+    "accuracy": 0.8424962852897474,
+    "precision": 0.8951781970649895,
+    "recall": 0.8840579710144928,
+    "f1": 0.8895833333333333,
+    "roc_auc": 0.8960662525879917
+  },
+  "delta": {
+    "accuracy": 0.010401188707280795,
+    "precision": 0.016079836409251813,
+    "recall": -0.0041407867494823725,
+    "f1": 0.005958204600068573,
+    "roc_auc": 0.004783698376375822
+  },
+  "production_model_replaced": false
+}

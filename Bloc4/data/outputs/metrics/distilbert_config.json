@@ -1,0 +1,16 @@
+{
+  "base_model": "distilbert-base-uncased",
+  "train_rows": 903,
+  "validation_rows": 160,
+  "test_rows": 500,
+  "epochs": 1,
+  "metrics": {
+    "model": "distilbert_finetuned",
+    "threshold": 0.5,
+    "accuracy": 0.754,
+    "precision": 0.7479166666666667,
+    "recall": 0.9944598337950139,
+    "f1": 0.8537455410225921,
+    "roc_auc": 0.8846330138105583
+  }
+}

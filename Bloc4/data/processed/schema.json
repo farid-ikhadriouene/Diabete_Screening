@@ -1,0 +1,40 @@
+{
+  "columns": [
+    {
+      "name": "drugName",
+      "dtype": "object"
+    },
+    {
+      "name": "condition",
+      "dtype": "object"
+    },
+    {
+      "name": "review",
+      "dtype": "object"
+    },
+    {
+      "name": "review_clean",
+      "dtype": "object"
+    },
+    {
+      "name": "rating",
+      "dtype": "int64"
+    },
+    {
+      "name": "date",
+      "dtype": "datetime64[ns]"
+    },
+    {
+      "name": "usefulCount",
+      "dtype": "int64"
+    },
+    {
+      "name": "sentiment",
+      "dtype": "int64"
+    },
+    {
+      "name": "dataset_split",
+      "dtype": "object"
+    }
+  ]
+}

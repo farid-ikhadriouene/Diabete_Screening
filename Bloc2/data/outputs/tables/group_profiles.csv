@@ -1,0 +1,29 @@
+target,variable,label,indicator,value
+0,bmi,Indice de masse corporelle,mean,27.85516118108128
+0,mental_health_days,Jours de mauvaise santé mentale,mean,4.215382038770186
+0,physical_health_days,Jours de mauvaise santé physique,mean,3.8585775323586287
+0,sex,Sexe,proportion_positive,0.5288266828813852
+0,medical_cost_barrier,Renoncement aux soins pour coût,proportion_positive,0.08497044798173148
+0,current_smoker,Tabagisme actuel,proportion_positive,0.10919238616395222
+0,physical_inactivity,Inactivité physique,proportion_positive,0.21958803823202072
+0,high_blood_pressure,Hypertension déclarée,proportion_positive,0.3499652781666872
+0,high_cholesterol,Cholestérol élevé déclaré,proportion_positive,0.37429094977864985
+0,heavy_drinking,Consommation excessive d'alcool,proportion_positive,0.06546271300699216
+0,general_health,État de santé général,median,2.0
+0,age_group,Tranche d'âge,median,8.0
+0,education,Niveau d'éducation,median,5.0
+0,income,Tranche de revenu,median,7.0
+1,bmi,Indice de masse corporelle,mean,31.587230407897387
+1,mental_health_days,Jours de mauvaise santé mentale,mean,4.917260518021105
+1,physical_health_days,Jours de mauvaise santé physique,mean,7.915344099292506
+1,sex,Sexe,proportion_positive,0.5067942968070152
+1,medical_cost_barrier,Renoncement aux soins pour coût,proportion_positive,0.08288127907562602
+1,current_smoker,Tabagisme actuel,proportion_positive,0.11024355930713092
+1,physical_inactivity,Inactivité physique,proportion_positive,0.40132408045301027
+1,high_blood_pressure,Hypertension déclarée,proportion_positive,0.7353969214223298
+1,high_cholesterol,Cholestérol élevé déclaré,proportion_positive,0.6431400983270258
+1,heavy_drinking,Consommation excessive d'alcool,proportion_positive,0.025558761851845215
+1,general_health,État de santé général,median,3.0
+1,age_group,Tranche d'âge,median,10.0
+1,education,Niveau d'éducation,median,5.0
+1,income,Tranche de revenu,median,6.0

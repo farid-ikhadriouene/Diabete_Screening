@@ -1,0 +1,32 @@
+{
+  "model_name": "tfidf_dense",
+  "input": "review_clean",
+  "target": "sentiment",
+  "target_rule": {
+    "negative": "rating 1 to 4",
+    "excluded": "rating 5 to 6",
+    "positive": "rating 7 to 10"
+  },
+  "train_rows": 903,
+  "validation_rows": 160,
+  "test_rows": 673,
+  "validation_metrics": {
+    "model": "tfidf_dense",
+    "threshold": 0.5,
+    "accuracy": 0.85,
+    "precision": 0.9038461538461539,
+    "recall": 0.8703703703703703,
+    "f1": 0.8867924528301887,
+    "roc_auc": 0.9100783475783475
+  },
+  "test_metrics": {
+    "model": "tfidf_dense",
+    "threshold": 0.5,
+    "accuracy": 0.8320950965824666,
+    "precision": 0.8790983606557377,
+    "recall": 0.8881987577639752,
+    "f1": 0.8836251287332647,
+    "roc_auc": 0.8912825542116158
+  },
+  "usage": "Sentiment expressed in a review; not clinical drug effectiveness."
+}

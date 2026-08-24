@@ -1,0 +1,50 @@
+variable_1,label_1,variable_2,label_2,correlation,absolute_correlation
+physical_health_days,Jours de mauvaise santé physique,general_health,État de santé général,0.43630855738309554,0.43630855738309554
+education,Niveau d'éducation,income,Tranche de revenu,0.4344149318455337,0.4344149318455337
+age_group,Tranche d'âge,high_blood_pressure,Hypertension déclarée,0.3798936127760316,0.3798936127760316
+general_health,État de santé général,income,Tranche de revenu,-0.31909536699640234,0.31909536699640234
+mental_health_days,Jours de mauvaise santé mentale,physical_health_days,Jours de mauvaise santé physique,0.31541265891349657,0.31541265891349657
+high_blood_pressure,Hypertension déclarée,high_cholesterol,Cholestérol élevé déclaré,0.28708598218768794,0.28708598218768794
+general_health,État de santé général,physical_inactivity,Inactivité physique,0.2789958636920134,0.2789958636920134
+mental_health_days,Jours de mauvaise santé mentale,age_group,Tranche d'âge,-0.27496182849373313,0.27496182849373313
+high_blood_pressure,Hypertension déclarée,diabetes_reported,Diagnostic de diabète déclaré,0.27472808043614827,0.27472808043614827
+age_group,Tranche d'âge,high_cholesterol,Cholestérol élevé déclaré,0.27164428097249577,0.27164428097249577
+general_health,État de santé général,diabetes_reported,Diagnostic de diabète déclaré,0.2598111831448671,0.2598111831448671
+general_health,État de santé général,high_blood_pressure,Hypertension déclarée,0.254450702496715,0.254450702496715
+income,Tranche de revenu,physical_inactivity,Inactivité physique,-0.2529626958117777,0.2529626958117777
+general_health,État de santé général,education,Niveau d'éducation,-0.2285822186037803,0.2285822186037803
+mental_health_days,Jours de mauvaise santé mentale,general_health,État de santé général,0.22822078707563806,0.22822078707563806
+education,Niveau d'éducation,physical_inactivity,Inactivité physique,-0.22167422127006128,0.22167422127006128
+bmi,Indice de masse corporelle,high_blood_pressure,Hypertension déclarée,0.2213568532800717,0.2213568532800717
+bmi,Indice de masse corporelle,general_health,État de santé général,0.22131568176131025,0.22131568176131025
+age_group,Tranche d'âge,diabetes_reported,Diagnostic de diabète déclaré,0.2129925549333755,0.2129925549333755
+bmi,Indice de masse corporelle,diabetes_reported,Diagnostic de diabète déclaré,0.2025805608803243,0.2025805608803243
+mental_health_days,Jours de mauvaise santé mentale,medical_cost_barrier,Renoncement aux soins pour coût,0.2005973204339892,0.2005973204339892
+high_cholesterol,Cholestérol élevé déclaré,diabetes_reported,Diagnostic de diabète déclaré,0.19738923998200897,0.19738923998200897
+physical_health_days,Jours de mauvaise santé physique,physical_inactivity,Inactivité physique,0.18569572638727067,0.18569572638727067
+physical_health_days,Jours de mauvaise santé physique,income,Tranche de revenu,-0.18071742829457754,0.18071742829457754
+education,Niveau d'éducation,current_smoker,Tabagisme actuel,-0.1799865951027275,0.1799865951027275
+income,Tranche de revenu,medical_cost_barrier,Renoncement aux soins pour coût,-0.17963395801883508,0.17963395801883508
+income,Tranche de revenu,current_smoker,Tabagisme actuel,-0.17786060163060266,0.17786060163060266
+age_group,Tranche d'âge,medical_cost_barrier,Renoncement aux soins pour coût,-0.1764604967458708,0.1764604967458708
+general_health,État de santé général,high_cholesterol,Cholestérol élevé déclaré,0.16253827139656613,0.16253827139656613
+physical_inactivity,Inactivité physique,diabetes_reported,Diagnostic de diabète déclaré,0.14768065892051305,0.14768065892051305
+general_health,État de santé général,medical_cost_barrier,Renoncement aux soins pour coût,0.14532427642910803,0.14532427642910803
+income,Tranche de revenu,diabetes_reported,Diagnostic de diabète déclaré,-0.14159885353336116,0.14159885353336116
+physical_health_days,Jours de mauvaise santé physique,diabetes_reported,Diagnostic de diabète déclaré,0.13853045989782603,0.13853045989782603
+physical_health_days,Jours de mauvaise santé physique,medical_cost_barrier,Renoncement aux soins pour coût,0.1375968887330667,0.1375968887330667
+general_health,État de santé général,current_smoker,Tabagisme actuel,0.13675591189128364,0.13675591189128364
+bmi,Indice de masse corporelle,physical_inactivity,Inactivité physique,0.13050147131151948,0.13050147131151948
+general_health,État de santé général,age_group,Tranche d'âge,0.1293929724869666,0.1293929724869666
+physical_inactivity,Inactivité physique,high_blood_pressure,Hypertension déclarée,0.1263652548304722,0.1263652548304722
+age_group,Tranche d'âge,income,Tranche de revenu,-0.12495747771750004,0.12495747771750004
+age_group,Tranche d'âge,physical_inactivity,Inactivité physique,0.12430078179880834,0.12430078179880834
+physical_health_days,Jours de mauvaise santé physique,high_blood_pressure,Hypertension déclarée,0.12290660719589787,0.12290660719589787
+income,Tranche de revenu,high_blood_pressure,Hypertension déclarée,-0.12176305585683518,0.12176305585683518
+education,Niveau d'éducation,medical_cost_barrier,Renoncement aux soins pour coût,-0.1131526021870429,0.1131526021870429
+income,Tranche de revenu,sex,Sexe,-0.10578869333344855,0.10578869333344855
+mental_health_days,Jours de mauvaise santé mentale,sex,Sexe,0.10564428728076859,0.10564428728076859
+current_smoker,Tabagisme actuel,physical_inactivity,Inactivité physique,0.10464746698942148,0.10464746698942148
+mental_health_days,Jours de mauvaise santé mentale,current_smoker,Tabagisme actuel,0.10186468401866113,0.10186468401866113
+bmi,Indice de masse corporelle,high_cholesterol,Cholestérol élevé déclaré,0.10162432222114158,0.10162432222114158
+medical_cost_barrier,Renoncement aux soins pour coût,current_smoker,Tabagisme actuel,0.1001559183305418,0.1001559183305418

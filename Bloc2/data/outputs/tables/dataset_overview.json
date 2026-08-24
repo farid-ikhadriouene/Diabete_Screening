@@ -1,0 +1,26 @@
+{
+  "rows": 418278,
+  "columns": 16,
+  "duplicate_rows": 0,
+  "target_counts": {
+    "0": 358522,
+    "1": 59756
+  },
+  "unknown_or_unavailable_by_variable": {
+    "bmi": 38958,
+    "mental_health_days": 7621,
+    "physical_health_days": 10149,
+    "general_health": 1156,
+    "age_group": 7400,
+    "education": 2146,
+    "income": 83310,
+    "sex": 0,
+    "medical_cost_barrier": 1399,
+    "current_smoker": 22241,
+    "physical_inactivity": 1159,
+    "high_blood_pressure": 1646,
+    "high_cholesterol": 53397,
+    "heavy_drinking": 31686
+  },
+  "total_survey_weight": 244276508.04239833
+}

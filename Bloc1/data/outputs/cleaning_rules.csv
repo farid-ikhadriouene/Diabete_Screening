@@ -1,0 +1,9 @@
+scope,rule
+all,Suppression des lignes dupliquées
+DIABETE4,"Conservation des modalités 1 et 3, puis recodage en 1 et 0"
+MENTHLTH,La modalité 88 est convertie en 0 jour
+PHYSHLTH,La modalité 88 est convertie en 0 jour
+_BMI5,Conversion en IMC par division par 100
+categorical,Refus et réponses inconnues convertis en modalité -1
+continuous,Valeurs absentes ou hors plage converties en -1.0
+_LLCPWT,Conservation des poids strictement positifs

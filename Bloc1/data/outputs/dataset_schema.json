@@ -1,0 +1,84 @@
+{
+  "columns": [
+    {
+      "name": "diabetes_reported",
+      "type": "int",
+      "nullable": false
+    },
+    {
+      "name": "bmi",
+      "type": "double",
+      "nullable": false
+    },
+    {
+      "name": "mental_health_days",
+      "type": "double",
+      "nullable": false
+    },
+    {
+      "name": "physical_health_days",
+      "type": "double",
+      "nullable": false
+    },
+    {
+      "name": "general_health",
+      "type": "int",
+      "nullable": false
+    },
+    {
+      "name": "age_group",
+      "type": "int",
+      "nullable": false
+    },
+    {
+      "name": "education",
+      "type": "int",
+      "nullable": false
+    },
+    {
+      "name": "income",
+      "type": "int",
+      "nullable": false
+    },
+    {
+      "name": "sex",
+      "type": "int",
+      "nullable": false
+    },
+    {
+      "name": "medical_cost_barrier",
+      "type": "int",
+      "nullable": false
+    },
+    {
+      "name": "current_smoker",
+      "type": "int",
+      "nullable": false
+    },
+    {
+      "name": "physical_inactivity",
+      "type": "int",
+      "nullable": false
+    },
+    {
+      "name": "high_blood_pressure",
+      "type": "int",
+      "nullable": false
+    },
+    {
+      "name": "high_cholesterol",
+      "type": "int",
+      "nullable": false
+    },
+    {
+      "name": "heavy_drinking",
+      "type": "int",
+      "nullable": false
+    },
+    {
+      "name": "survey_weight",
+      "type": "double",
+      "nullable": true
+    }
+  ]
+}

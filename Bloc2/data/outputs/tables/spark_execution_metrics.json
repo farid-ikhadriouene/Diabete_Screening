@@ -1,0 +1,9 @@
+{
+  "run_at": "2026-08-24T15:20:09.704458+00:00",
+  "spark_master": "spark://spark-master:7077",
+  "spark_version": "3.5.7",
+  "rows": 418278,
+  "partitions": 8,
+  "shuffle_partitions": 8,
+  "duration_seconds": 15.131
+}

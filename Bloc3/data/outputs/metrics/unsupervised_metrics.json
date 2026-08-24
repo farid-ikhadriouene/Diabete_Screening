@@ -1,0 +1,12 @@
+{
+  "kmeans": {
+    "sample_rows": 30000,
+    "best_k": 2,
+    "silhouette": 0.2227868892419043,
+    "pca_explained_variance": [
+      0.23703617728151732,
+      0.14161107723199032
+    ],
+    "target_excluded_from_clustering": true
+  }
+}

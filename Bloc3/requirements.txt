@@ -1,0 +1,11 @@
+# Inventaire des dépendances du bloc. Le runtime final utilise /requirements.txt.
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==17.0.0
+scikit-learn==1.8.0
+matplotlib==3.9.3
+joblib==1.4.2
+minio==7.2.12
+python-dotenv==1.0.1
+notebook==6.5.7
+ipykernel==6.29.5
